@@ -1,101 +1,42 @@
-import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Random;
 
-public class HeapPriorityQueue<K extends Comparable<K>> {
+public class HeapSorter {
 
-    private ArrayList<K> heap = new ArrayList<>();
+    public static void heapSort(Integer[] arr) {
 
-    protected int parent(int j) {
-        return (j - 1) / 2;
-    }
+        HeapPriorityQueue<Integer> pq =
+                new HeapPriorityQueue<>();
 
-    protected int left(int j) {
-        return 2 * j + 1;
-    }
-
-    protected int right(int j) {
-        return 2 * j + 2;
-    }
-
-    public int size() {
-        return heap.size();
-    }
-
-    public boolean isEmpty() {
-        return heap.isEmpty();
-    }
-
-    // Swap two elements
-    private void swap(int i, int j) {
-        K temp = heap.get(i);
-        heap.set(i, heap.get(j));
-        heap.set(j, temp);
-    }
-
-    // Insert an element and restore heap order
-    public void insert(K key) {
-        heap.add(key);
-        upheap(heap.size() - 1);
-    }
-
-    // Remove the smallest element
-    public K removeMin() {
-        if (isEmpty()) return null;
-
-        K answer = heap.get(0);
-        K last = heap.remove(heap.size() - 1);
-
-        if (!heap.isEmpty()) {
-            heap.set(0, last);
-            downheap(0);
+        // Insert all elements into the heap
+        for (Integer x : arr) {
+            pq.insert(x);
         }
 
-        return answer;
-    }
-
-    public K min() {
-        return isEmpty() ? null : heap.get(0);
-    }
-
-    // Move smaller elements toward the root
-    private void upheap(int j) {
-        while (j > 0) {
-
-            int p = parent(j);
-
-            if (heap.get(j).compareTo(heap.get(p)) >= 0) {
-                break;
-            }
-
-            swap(j, p);
-            j = p;
+        // Remove elements in ascending order
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = pq.removeMin();
         }
     }
 
-    // Move larger elements down the heap
-    private void downheap(int j) {
+    public static void main(String[] args) {
 
-        while (left(j) < heap.size()) {
+        Integer[] data = new Integer[10];
+        Random rand = new Random();
 
-            int smallChild = left(j);
-            int rightChild = right(j);
-
-            // Find which child is smaller
-            if (rightChild < heap.size() &&
-                heap.get(rightChild).compareTo(
-                heap.get(smallChild)) < 0) {
-
-                smallChild = rightChild;
-            }
-
-            // Stop when heap order is correct
-            if (heap.get(smallChild).compareTo(
-                heap.get(j)) >= 0) {
-
-                break;
-            }
-
-            swap(j, smallChild);
-            j = smallChild;
+        // Generate 10 random numbers
+        for (int i = 0; i < data.length; i++) {
+            data[i] = rand.nextInt(100);
         }
+
+        // Display the original array
+        System.out.println("Before Sorting: " +
+                Arrays.toString(data));
+
+        heapSort(data);
+
+        // Display the sorted array
+        System.out.println("After Sorting:  " +
+                Arrays.toString(data));
     }
 }
